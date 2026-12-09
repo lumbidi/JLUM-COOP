@@ -1,0 +1,25 @@
+CREATE TABLE IF NOT EXISTS membres (
+    id SERIAL PRIMARY KEY,
+    numero VARCHAR(30) UNIQUE NOT NULL,
+    nom VARCHAR(100) NOT NULL,
+    telephone VARCHAR(30),
+    adresse TEXT,
+    date_inscription TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS operations (
+    id SERIAL PRIMARY KEY,
+    membre_id INTEGER REFERENCES membres(id),
+    type VARCHAR(20) NOT NULL,
+    montant NUMERIC(15,2) NOT NULL,
+    frais NUMERIC(15,2) DEFAULT 0,
+    date_operation TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS utilisateurs (
+    id SERIAL PRIMARY KEY,
+    nom VARCHAR(100) NOT NULL,
+    email VARCHAR(150) UNIQUE NOT NULL,
+    mot_de_passe_hash TEXT NOT NULL,
+    role VARCHAR(30) NOT NULL
+);
