@@ -1,0 +1,18 @@
+CREATE TABLE IF NOT EXISTS credits (
+    id SERIAL PRIMARY KEY,
+    membre_id INTEGER REFERENCES membres(id),
+    montant NUMERIC(15,2) NOT NULL,
+    duree_mois INTEGER NOT NULL,
+    taux_interet NUMERIC(5,2) DEFAULT 0,
+    statut VARCHAR(30) DEFAULT 'en_attente',
+    date_demande TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS votes_comite (
+    id SERIAL PRIMARY KEY,
+    credit_id INTEGER REFERENCES credits(id),
+    membre_comite VARCHAR(100) NOT NULL,
+    decision VARCHAR(20) NOT NULL,
+    commentaire TEXT,
+    date_vote TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
